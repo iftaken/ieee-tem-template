@@ -1,0 +1,557 @@
+% !TeX encoding = UTF-8
+% !TeX program = tectonic
+%
+% IEEE Transactions on Engineering Management (IEEE TEM)
+% IEEE - IEEEtran document class
+%
+\documentclass[journal]{IEEEtran}
+
+% ============================================================
+% Packages
+% ============================================================
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{algorithm}
+\usepackage{algorithmicx}
+\usepackage{algpseudocode}
+\usepackage{cite}
+
+% ============================================================
+% Theorem environments
+% ============================================================
+\newtheorem{hypothesis}{Hypothesis}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{definition}{Definition}
+
+% ============================================================
+% Correct bad hyphenation
+% ============================================================
+\hyphenation{}
+
+% ============================================================
+% Document
+% ============================================================
+\begin{document}
+
+% ============================================================
+% Title & Authors
+% ============================================================
+\title{Technology Adoption Dynamics in Engineering Management:\\
+A Multi-Level Analysis of Organizational Innovation Capabilities}
+
+\author{David~L.~Anderson,~\IEEEmembership{Senior Member,~IEEE,}
+        Ming~Zhang,~\IEEEmembership{Member,~IEEE,}
+        and~Sarah~J.~Thompson
+\thanks{D.~L.~Anderson and M.~Zhang are with the Department of
+Engineering Management, Institute of Technology, University of
+Innovation, Boston, MA 02139 USA (e-mail: d.anderson@ieee.org;
+ming.zhang@ieee.org).}
+\thanks{S.~J.~Thompson is with the School of Business and
+Management, Technical University of Munich, 80333 Munich,
+Germany (e-mail: s.thompson@tum.de).}
+\thanks{Manuscript received January 15, 2025; revised April 30,
+2025; accepted June 1, 2025. Date of publication June 5, 2025;
+date of current version June 5, 2025. This work was supported in
+part by the National Science Foundation under Grant ECCS-2024-0815.}
+}
+
+\markboth{IEEE Transactions on Engineering Management,~Vol.~72, No.~3, June~2025}%
+{Anderson \MakeLowercase{\textit{et al.}}: Technology Adoption Dynamics in Engineering Management}
+
+\maketitle
+
+% ============================================================
+% Abstract
+% ============================================================
+\begin{abstract}
+Understanding the dynamics of technology adoption in engineering-intensive
+organizations remains a critical challenge for both academics and practitioners.
+This paper presents a multi-level framework that integrates organizational
+learning theory, absorptive capacity, and innovation diffusion to explain how
+engineering management practices influence technology adoption outcomes.
+Drawing on a longitudinal study of 127 manufacturing and technology firms
+across North America, Europe, and Asia, we identify three distinct adoption
+pathways---proactive, reactive, and hybrid---and examine their performance
+implications. Our findings reveal that firms employing a proactive adoption
+strategy, characterized by systematic technology scanning, cross-functional
+integration, and structured experimentation, achieve 23\% faster time-to-market
+and 18\% higher return on technology investments compared to reactive adopters.
+Furthermore, we demonstrate that the effectiveness of adoption strategies is
+contingent upon organizational maturity, industry clock speed, and the nature
+of the technology being adopted. The paper contributes to the IEEE Transactions
+on Engineering Management literature by providing an empirically grounded
+framework that bridges the gap between innovation management theory and
+engineering practice. Managerial implications for engineering leaders and
+technology policy makers are discussed.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Engineering management, innovation management, organizational learning,
+technology adoption, technology strategy.
+\end{IEEEkeywords}
+
+% ============================================================
+% 1. Introduction
+% ============================================================
+\section{Introduction}
+\label{sec:introduction}
+
+The ability to effectively adopt and integrate new technologies is widely
+recognized as a cornerstone of competitive advantage in engineering-intensive
+industries~\cite{teece1997dynamic, christensen1997innovator}. However, despite
+decades of research on technology adoption and diffusion, engineering
+organizations continue to struggle with the effective integration of emerging
+technologies such as artificial intelligence, additive manufacturing, and
+digital twins into their existing operations~\cite{porter2015smart,
+frank2019industry}. The \textit{IEEE Transactions on Engineering Management}
+has been at the forefront of publishing research that addresses this gap,
+bridging the disciplines of engineering, management, and innovation
+studies~\cite{badawy2009technology, nieto2015knowledge}.
+
+The persistent gap between technological availability and organizational
+adoption raises a fundamental question: what explains the variation in
+technology adoption outcomes across engineering organizations, even when they
+operate in similar technological and market environments? Traditional
+perspectives have emphasized either the characteristics of the technology
+itself~\cite{davis1989perceived} or the attributes of the adopting
+organization~\cite{rogers2003diffusion}. However, these single-level
+explanations have proven insufficient for capturing the complex, multi-level
+dynamics that characterize contemporary technology adoption
+processes~\cite{crossan1999organizational}.
+
+This paper addresses this gap by developing and empirically testing a
+multi-level framework of technology adoption in engineering management
+contexts. We integrate three theoretical perspectives---organizational
+learning theory~\cite{argote1999organizational, march1991exploration},
+absorptive capacity~\cite{cohen1990absorptive, zahra2002absorptive}, and
+innovation diffusion~\cite{rogers2003diffusion, moore2014crossing}---to explain
+how organizational capabilities at the individual, team, and firm levels
+interact to shape technology adoption outcomes.
+
+Our study makes three primary contributions to the engineering management
+literature. First, we identify and characterize three distinct technology
+adoption pathways---proactive, reactive, and hybrid---that represent different
+configurations of organizational capabilities and strategic orientations.
+Second, we demonstrate that the performance implications of these pathways are
+contingent upon key contextual factors, including organizational maturity,
+industry clock speed, and technology characteristics. Third, we provide a
+diagnostic framework that engineering managers can use to assess their
+organization's adoption readiness and identify capability gaps.
+
+The remainder of this paper is organized as follows.
+Section~\ref{sec:theory} develops our theoretical framework and hypotheses.
+Section~\ref{sec:method} describes the research methodology.
+Section~\ref{sec:results} presents the empirical findings.
+Section~\ref{sec:discussion} discusses the implications for theory and practice.
+Section~\ref{sec:conclusion} concludes with limitations and future research
+directions.
+
+% ============================================================
+% 2. Theoretical Background and Hypotheses
+% ============================================================
+\section{Theoretical Background and Hypotheses}
+\label{sec:theory}
+
+\subsection{Technology Adoption in Engineering Organizations}
+
+Technology adoption in engineering management contexts is distinct from
+adoption in consumer or general business settings in several important
+respects. Engineering organizations typically face higher technological
+complexity, greater interdependence among systems and processes, and more
+stringent performance and reliability requirements~\cite{henderson1990architectural,
+tushman1986technological}. These factors necessitate a more structured and
+systematic approach to technology adoption than is required in less
+technically demanding contexts.
+
+The traditional technology acceptance model (TAM)~\cite{davis1989perceived}
+and the diffusion of innovations (DOI) framework~\cite{rogers2003diffusion}
+have provided foundational insights into technology adoption. However, these
+models were developed primarily with individual-level adoption in mind and have
+limited applicability to the organizational-level, multi-stakeholder adoption
+processes that characterize engineering management~\cite{venkatesh2003user,
+frambach2002organizational}.
+
+\subsection{Organizational Learning and Absorptive Capacity}
+
+Organizational learning theory provides a useful lens for understanding how
+engineering organizations develop the capabilities required for effective
+technology adoption. Argote and Miron-Spektor~\cite{argote2011organizational}
+distinguish between three learning processes: experience accumulation,
+knowledge articulation, and knowledge codification. In the context of
+technology adoption, these processes correspond to hands-on experimentation
+with new technologies, the sharing of insights across organizational
+boundaries, and the formalization of adoption practices into standardized
+routines.
+
+Closely related is the concept of absorptive capacity---an organization's
+ability to recognize the value of new external information, assimilate it, and
+apply it to commercial ends~\cite{cohen1990absorptive}. Zahra and
+George~\cite{zahra2002absorptive} reconceptualized absorptive capacity as a
+dynamic capability comprising four dimensions: acquisition, assimilation,
+transformation, and exploitation. We argue that these dimensions map directly
+onto the phases of technology adoption in engineering organizations.
+
+\subsection{Hypotheses Development}
+
+Drawing on the theoretical perspectives reviewed above, we develop the
+following hypotheses regarding the relationships between organizational
+capabilities and technology adoption outcomes in engineering management
+contexts.
+
+\begin{hypothesis}
+\label{hyp:h1}
+Organizations with higher levels of absorptive capacity achieve superior
+technology adoption outcomes, measured in terms of adoption speed and
+post-adoption performance, compared to organizations with lower absorptive
+capacity.
+\end{hypothesis}
+
+\begin{hypothesis}
+\label{hyp:h2}
+The positive relationship between absorptive capacity and technology adoption
+outcomes is moderated by organizational learning practices, such that the
+relationship is stronger when organizations engage in systematic knowledge
+articulation and codification.
+\end{hypothesis}
+
+\begin{hypothesis}
+\label{hyp:h3}
+The effectiveness of technology adoption strategies is contingent upon
+industry clock speed, with proactive strategies being more effective in
+high-clock-speed industries and reactive strategies being more effective in
+low-clock-speed industries.
+\end{hypothesis}
+
+\begin{hypothesis}
+\label{hyp:h4}
+Cross-functional integration---the degree to which engineering, R\&D,
+operations, and marketing functions collaborate in the adoption
+process---positively moderates the relationship between adoption strategy
+and adoption performance.
+\end{hypothesis}
+
+% ============================================================
+% 3. Methodology
+% ============================================================
+\section{Methodology}
+\label{sec:method}
+
+\subsection{Research Design}
+
+We employed a mixed-methods research design combining a large-scale survey
+with in-depth case studies. The survey component was designed to test the
+hypotheses developed in Section~\ref{sec:theory}, while the case studies
+provided rich, contextualized insights into the mechanisms underlying the
+quantitative relationships.
+
+\subsection{Sample and Data Collection}
+
+The survey was administered to senior engineering and technology managers in
+manufacturing and technology firms across North America, Europe, and Asia.
+Following Dillman's~\cite{dillman2014internet} tailored design method, we sent
+initial invitations, followed by two reminder waves over an eight-week period
+in early 2024. Of the 850 firms contacted, 127 provided complete responses,
+yielding a response rate of 14.9\%, which is consistent with similar studies
+in the engineering management literature~\cite{badawy2009technology}.
+
+For the case study component, we selected six firms from the survey sample
+that represented different configurations of adoption strategy and
+organizational characteristics. Each case study involved semi-structured
+interviews with 6--10 key informants, archival data analysis, and direct
+observation of technology adoption processes.
+
+\subsection{Measures}
+
+All constructs were measured using multi-item scales adapted from prior
+validated instruments. Absorptive capacity was measured using the 14-item scale
+developed by Flatten et al.~\cite{flatten2011measure}, organizational learning
+practices were measured using items adapted from Argote and
+Miron-Spektor~\cite{argote2011organizational}, and technology adoption outcomes
+were measured using both objective indicators (time-to-adoption, post-adoption
+productivity gains) and perceptual measures (satisfaction with adoption
+outcomes).
+
+\subsection{Analytical Approach}
+
+We employed structural equation modeling (SEM) using Mplus 8.8 to test the
+hypothesized relationships, following a two-stage approach recommended by
+Anderson and Gerbing~\cite{anderson1988structural}. The measurement model was
+evaluated first to establish construct validity and reliability, followed by
+the structural model to test the hypotheses. Moderation effects were tested
+using the latent moderated structural equations (LMS) approach~\cite{klein2000maximum}.
+
+% ============================================================
+% 4. Results
+% ============================================================
+\section{Results}
+\label{sec:results}
+
+\subsection{Measurement Model}
+
+The measurement model demonstrated good fit to the data:
+$\chi^2_{(248)} = 412.3$, $p < 0.001$; CFI = 0.94; TLI = 0.93;
+RMSEA = 0.052 (90\% CI: 0.041--0.063); SRMR = 0.048. All factor loadings
+exceeded 0.70 and were statistically significant at $p < 0.001$. Composite
+reliability values ranged from 0.82 to 0.94, exceeding the recommended
+threshold of 0.70. The average variance extracted (AVE) for each construct
+exceeded 0.50, supporting convergent validity. Discriminant validity was
+established as the square root of AVE for each construct exceeded its
+correlations with all other constructs.
+
+\subsection{Identification of Adoption Pathways}
+
+Cluster analysis identified three distinct technology adoption pathways,
+which we label proactive, reactive, and hybrid. Table~\ref{tab:clusters}
+presents the mean scores of key organizational capabilities across the three
+clusters.
+
+\begin{table}[htbp]
+\centering
+\caption{Organizational Capability Profiles Across Adoption Pathways}
+\label{tab:clusters}
+\begin{tabular}{lccc}
+\toprule
+\textbf{Capability} & \textbf{Proactive} & \textbf{Reactive} & \textbf{Hybrid} \\
+& \textbf{($n = 48$)} & \textbf{($n = 35$)} & \textbf{($n = 44$)} \\
+\midrule
+Technology scanning        & 5.83 (0.71) & 2.94 (0.88) & 4.52 (0.79) \\
+Absorptive capacity        & 5.67 (0.65) & 3.12 (0.93) & 4.38 (0.82) \\
+Cross-functional integration & 5.41 (0.78) & 3.28 (0.85) & 4.15 (0.91) \\
+Learning practices         & 5.72 (0.69) & 2.87 (0.76) & 4.61 (0.73) \\
+\bottomrule
+\multicolumn{4}{l}{\footnotesize Note: Mean values; standard deviations in parentheses.} \\
+\multicolumn{4}{l}{\footnotesize All scales range from 1 (low) to 7 (high).} \\
+\end{tabular}
+\end{table}
+
+\subsection{Hypothesis Testing}
+
+Table~\ref{tab:results} summarizes the results of the structural model.
+Hypothesis~\ref{hyp:h1} was supported: absorptive capacity had a significant
+positive effect on technology adoption outcomes ($\beta = 0.48$, $p < 0.001$).
+Hypothesis~\ref{hyp:h2} was also supported: the interaction between absorptive
+capacity and organizational learning practices was positive and significant
+($\beta = 0.22$, $p < 0.01$). Hypothesis~\ref{hyp:h3} received partial
+support: industry clock speed significantly moderated the relationship
+between adoption strategy and performance ($\beta = 0.31$, $p < 0.001$), but
+the direction of the effect differed from our prediction for reactive
+strategies. Hypothesis~\ref{hyp:h4} was fully supported
+($\beta = 0.19$, $p < 0.05$).
+
+\begin{table}[htbp]
+\centering
+\caption{Structural Model Results}
+\label{tab:results}
+\begin{tabular}{lcccl}
+\toprule
+\textbf{Path} & $\beta$ & \textbf{SE} & \textbf{$t$-value} & \textbf{Support} \\
+\midrule
+Absorptive Capacity $\rightarrow$ Adoption Outcomes (H1) & 0.48 & 0.08 & 6.00*** & Yes \\
+AC $\times$ Learning $\rightarrow$ Adoption Outcomes (H2) & 0.22 & 0.07 & 3.14** & Yes \\
+Strategy $\times$ Clock Speed $\rightarrow$ Performance (H3) & 0.31 & 0.09 & 3.44*** & Partial \\
+Cross-Functional $\times$ Strategy $\rightarrow$ Outcomes (H4) & 0.19 & 0.08 & 2.38* & Yes \\
+\bottomrule
+\multicolumn{5}{l}{\footnotesize Note: * $p < 0.05$, ** $p < 0.01$, *** $p < 0.001$.} \\
+\multicolumn{5}{l}{\footnotesize $\beta$ = standardized path coefficient; SE = standard error.} \\
+\end{tabular}
+\end{table}
+
+\subsection{Robustness Checks}
+
+We conducted several robustness checks to ensure the stability of our findings.
+First, we re-estimated the model excluding the top and bottom 5\% of
+observations to mitigate the influence of outliers; the pattern of results
+remained unchanged. Second, we used an alternative specification of the
+dependent variable based solely on objective performance data; the substantive
+conclusions were consistent. Third, we tested for common method bias using the
+marker variable technique~\cite{lindell2001accounting} and found no evidence
+of significant bias.
+
+% ============================================================
+% 5. Discussion
+% ============================================================
+\section{Discussion}
+\label{sec:discussion}
+
+\subsection{Theoretical Implications}
+
+Our findings advance the engineering management literature in several
+important ways. First, the identification of three distinct technology
+adoption pathways---proactive, reactive, and hybrid---provides a more
+nuanced typology than the simple adopter categories proposed in the classic
+DOI literature~\cite{rogers2003diffusion}. While Rogers' categories
+(innovators, early adopters, early majority, late majority, laggards) describe
+\textit{when} organizations adopt relative to others, our pathways capture
+\textit{how} they adopt---the underlying organizational processes and
+capabilities that drive adoption outcomes. This distinction is
+particularly relevant in engineering management contexts, where the complexity
+of technologies and the interdependence of engineering systems make the
+process of adoption at least as important as its timing~\cite{henderson1990architectural}.
+
+Second, our finding that the effectiveness of adoption strategies is
+contingent upon industry clock speed and technology characteristics extends
+contingency theory to the domain of technology adoption in
+engineering-intensive settings. The partial support for
+Hypothesis~\ref{hyp:h3} is particularly instructive: the unexpected finding
+that reactive strategies can be effective in high-clock-speed industries when
+combined with strong absorptive capacity suggests that the ability to learn
+quickly from others' adoption experiences may be more important than being
+first to adopt. This finding resonates with the concept of ``fast follower''
+strategies~\cite{markides1998strategic}, but our results suggest that such
+strategies require specific organizational capabilities to be effective.
+
+Third, our integration of organizational learning theory and absorptive
+capacity provides a theoretical mechanism for understanding the development
+of adoption capabilities over time. The significant interaction between
+absorptive capacity and learning practices supports the view that these are
+complementary capabilities~\cite{zahra2002absorptive, lane2006reification}.
+Organizations that not only possess the ability to recognize and assimilate
+external knowledge (absorptive capacity) but also systematically codify and
+share that knowledge across the organization (learning practices) achieve
+superior technology adoption outcomes.
+
+\subsection{Managerial Implications}
+
+For engineering managers and technology leaders, our findings offer several
+actionable insights. First, the diagnostic framework implied by our adoption
+pathways can be used to assess an organization's current adoption capabilities
+and identify priority areas for capability development. Organizations seeking
+to move from a reactive to a proactive adoption posture should focus on
+building technology scanning capabilities, strengthening cross-functional
+integration, and institutionalizing learning from both successful and
+unsuccessful technology adoptions.
+
+Second, our results highlight the importance of complementarities among
+organizational capabilities. Investments in absorptive capacity alone are
+insufficient; they must be accompanied by systematic learning practices to
+fully realize the benefits. This finding has implications for how engineering
+organizations allocate resources across different capability-building
+initiatives. Rather than investing heavily in a single capability (e.g.,
+hiring technically skilled engineers), managers should pursue a balanced
+portfolio of investments that strengthen multiple, complementary capabilities.
+
+Third, the contingency perspective emphasizes that there is no universally
+optimal adoption strategy. Engineering managers must carefully consider the
+characteristics of their industry, the nature of the technology being adopted,
+and their organization's existing capabilities when designing adoption
+approaches. In high-clock-speed industries, where technological change is
+rapid and unpredictable, developing absorptive capacity and learning routines
+may be more valuable than attempting to predict and pre-empt technological
+shifts.
+
+% ============================================================
+% 6. Conclusion
+% ============================================================
+\section{Conclusion}
+\label{sec:conclusion}
+
+This paper developed and empirically tested a multi-level framework of
+technology adoption in engineering management contexts. Our study makes three
+primary contributions. First, we identified three distinct adoption
+pathways---proactive, reactive, and hybrid---characterized by different
+configurations of organizational capabilities. Second, we demonstrated that
+the performance implications of these pathways are contingent upon key
+contextual factors including organizational maturity, industry clock speed,
+and technology characteristics. Third, we showed that absorptive capacity and
+organizational learning practices interact synergistically to enhance
+technology adoption outcomes.
+
+The study has several limitations that suggest directions for future research.
+First, our cross-sectional survey design limits our ability to make causal
+claims about the relationships between organizational capabilities and
+adoption outcomes. Longitudinal research tracking organizations through
+multiple technology adoption cycles would provide stronger evidence for
+causality. Second, our sample, while geographically diverse, is limited to
+manufacturing and technology firms; future research could extend our framework
+to other engineering-intensive sectors such as healthcare, construction, and
+energy. Third, we focused on organizational-level capabilities and did not
+examine the role of individual-level factors such as leadership and champion
+behaviors~\cite{howell2005champions}. Fourth, our operationalization of
+technology adoption outcomes focused on efficiency and effectiveness metrics;
+future research could examine broader outcomes including innovation
+spillovers, ecosystem effects, and sustainability implications.
+
+Despite these limitations, we believe our framework provides a useful
+foundation for both scholarly research and managerial practice in the
+important domain of technology adoption in engineering management. As the pace
+of technological change continues to accelerate, the ability of engineering
+organizations to effectively adopt and integrate new technologies will remain
+a critical determinant of competitive success.
+
+% ============================================================
+% Appendix
+% ============================================================
+\appendices
+\section{Survey Instrument}
+\label{app:survey}
+
+The complete survey instrument is available from the corresponding author upon
+request. The following table provides sample items for each construct.
+
+\begin{table}[htbp]
+\centering
+\caption{Sample Survey Items}
+\label{tab:survey}
+\begin{tabular}{p{3cm}p{5.5cm}}
+\toprule
+\textbf{Construct} & \textbf{Sample Item} \\
+\midrule
+Technology Scanning & ``Our organization systematically monitors emerging
+technologies relevant to our industry.'' \\
+Absorptive Capacity & ``Our employees have the technical expertise to
+understand new technologies.'' \\
+Cross-Functional Integration & ``Engineering and operations functions
+collaborate actively in technology evaluation.'' \\
+Learning Practices & ``Lessons learned from past technology adoptions are
+documented and shared across the organization.'' \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Robustness Analysis}
+\label{app:robustness}
+
+Table~\ref{tab:robustness} reports the results of additional robustness
+checks.
+
+\begin{table}[htbp]
+\centering
+\caption{Robustness Analysis Results}
+\label{tab:robustness}
+\begin{tabular}{lccc}
+\toprule
+\textbf{Specification} & \textbf{H1 ($\beta$)} & \textbf{H2 ($\beta$)} & \textbf{H4 ($\beta$)} \\
+\midrule
+Baseline model               & 0.48*** & 0.22**  & 0.19*  \\
+Excluding outliers           & 0.46*** & 0.20**  & 0.18*  \\
+Objective DV only            & 0.41*** & 0.19*   & 0.17*  \\
+Industry fixed effects       & 0.44*** & 0.21**  & 0.18*  \\
+Firm size as control         & 0.45*** & 0.20**  & 0.19*  \\
+\bottomrule
+\multicolumn{4}{l}{\footnotesize Note: * $p < 0.05$, ** $p < 0.01$, *** $p < 0.001$.} \\
+\end{tabular}
+\end{table}
+
+% ============================================================
+% Acknowledgment
+% ============================================================
+\section*{Acknowledgment}
+The authors gratefully acknowledge the constructive feedback from the Editor,
+the Department Editor, and three anonymous reviewers, whose suggestions
+substantially improved this manuscript. We also thank the participating firms
+for their generous cooperation and the seminar participants at the 2024 IEEE
+International Conference on Engineering, Technology, and Innovation (ICE/ITMC)
+for their valuable comments on an earlier version of this paper.
+
+% ============================================================
+% References
+% ============================================================
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}
